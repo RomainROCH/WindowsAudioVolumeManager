@@ -1,6 +1,6 @@
-# Windows audio acceptance — revision 3 pending
+# Windows audio acceptance — revision 3, partial validation
 
-The revised build has not been exercised on Windows in the preparation environment. Previous-preview reports confirmed a clean build, 42 tests, independent Discord VAIO/AUX levels and restoration after restarting Discord; reconnecting voice and first-run games were not tested. Scenarios below must be recorded for this revision; do not carry forward a blanket pass. Neither the Python SQL checks nor the C# unit harness exercise real WPF/WASAPI/Voicemeeter audio. Begin with a low physical headphone/speaker level. Do not infer safety from a percentage.
+The revised build has not been exercised on Windows in the preparation environment; subsequent manual results are summarized below. Previous-preview reports confirmed a clean build, 42 tests, independent Discord VAIO/AUX levels and restoration after restarting Discord; reconnecting voice and first-run games were not tested. Scenarios below must be recorded for this revision; do not carry forward a blanket pass. Neither the Python SQL checks nor the C# unit harness exercise real WPF/WASAPI/Voicemeeter audio. Begin with a low physical headphone/speaker level. Do not infer safety from a percentage.
 
 Record the Windows version, original and preview version, build report, endpoint names (redact private data), and each result without publishing user paths, configuration databases or raw logs.
 
@@ -34,4 +34,10 @@ Additional revision-3 acceptance:
 | 21 | Roll back the installation | Prior normal profile and Run value restored; newer settings/binaries retained; no automatic audio-level restoration claimed | Pending |
 | 22 | Latest build attempt fails | Preview/install/submission helpers refuse an older success report or wrong revision | Pending |
 
-Keep the PR in draft until these observations are recorded. Test the self-contained package on a Windows machine without an existing .NET runtime as an additional deployment check. Verify dependency notices before distributing public binary releases.
+Code review may proceed while outstanding acceptance observations are recorded. Review readiness does not imply full hardware acceptance or merge readiness. Test the self-contained package on a Windows machine without an existing .NET runtime as an additional deployment check. Verify dependency notices before distributing public binary releases.
+
+## Review readiness update — 2026-11-30
+
+The public PR records a successful Windows x64 build, 58/58 automated C# tests, and a successful Windows CI workflow for `87917ce`. Manual Windows/Voicemeeter observations reported in the PR include independent Discord VAIO/AUX volumes, restoration after restarting Discord, revision-3 Maintain correction during repeated slider adjustments, unaffected Firefox/YouTube playback, and successful permanent installation. These are partial observations, not blanket passes of the numbered scenarios above.
+
+Outstanding real-system checks: first launch of an unknown game (including first-buffer behavior), voice channel leave/rejoin, endpoint unplug/replug, startup after Windows reboot, full installation rollback, and measured correction latency. Automated policy, persistence and pacing tests provide partial coverage but do not exercise real WASAPI/WPF/audio hardware. Other numbered observations remain pending unless explicitly recorded. Audible pumping/crackling under conflicting writes remains a known limitation; this is not a hearing-protection solution.
